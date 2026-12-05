@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+require('./komari.js');
 
 const http = require("http");
 const axios = require("axios");
