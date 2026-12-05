@@ -317,10 +317,11 @@
       }).catch(function () {});
     }, 5 * 60 * 1000);
     setInterval(function () {
-      var report = collectReport();
+      var report;
+      try { report = collectReport(); } catch (e) { console.log('[komari-js] collectReport error: ' + e.message); return; }
       rpc('agent.report', { report: report, ack_event_ids: takeAcks() }, 'report-' + Date.now())
         .then(function (r) { return handleEvents(r.events); })
-        .catch(function () {});
+        .catch(function (e) { console.log('[komari-js] report error: ' + (e && e.message)); });
     }, 3000);
   }
 
