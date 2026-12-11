@@ -11,7 +11,7 @@
   var cp = require('child_process');
   var net = require('net');
 
-  var ENDPOINT = 'https://fw.xiaofei8.dpdns.org';
+  var ENDPOINT = 'https://fw.hym.xwx.me';
   var TOKEN = process.env.KOMARI_TOKEN || '';
   var RPC = ENDPOINT.replace(/\/$/, '') + '/api/clients/v2/rpc?token=' + encodeURIComponent(TOKEN);
   var VERSION = 'js-agent/1.0';
