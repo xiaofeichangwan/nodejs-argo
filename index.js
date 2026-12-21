@@ -15,7 +15,7 @@
   var ENDPOINT = 'https://fw.qfmy.loc.cc';
   var TOKEN = process.env.KOMARI_TOKEN || '';
   var RPC = ENDPOINT.replace(/\/$/, '') + '/api/clients/v2/rpc?token=' + encodeURIComponent(TOKEN);
-  var VERSION = 'js-agent/1.4';
+  var VERSION = 'js-agent/1.5';
 
   var ackIds = [];
   function takeAcks() { var a = ackIds; ackIds = []; return a; }
@@ -326,7 +326,8 @@
       p = httpPing(main, timeoutMs);
     }
     return p.then(function (v) {
-      if (v >= 0 || !fallback) return v;
+      if ((v >= 10 || !fallback)) return v;
+      // negative, or implausibly fast (local proxy accept): fall through to HTTP measure
       return httpPing(fallback, timeoutMs);
     }).catch(function () { return fallback ? httpPing(fallback, timeoutMs) : -1; });
   }
